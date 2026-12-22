@@ -17,16 +17,40 @@ Sample the junkie corpse and retrieve ME records
 - [x] Zombie spawn with narrative text
 - [x] Junkie corpse spawn
 - [x] Seed notes item upon arrival at PD
-- [x] Fix PLACEHOLDERS
+- [x] Fix placeholders
 - [x] cdc.ska ingress for states 1 and 2
 - [x] Quest status values for 1 and 2
 - [x] Test and wrap
 
 # March Ridge Scientist
 
+- [x] Write quest
+- [x] Code support
+- [ ] Full testing
+
+# Reward System
+
+- [ ] VHS Transmission System
+- [ ] Add items
+- [ ] Add first rewards
+- [ ] Add first new skill book
+- [ ] Add first library clue
+
 # MIL: Military base
 
+- [ ] Reqs
+- [ ] Design walkthrough of base
+- [ ] Write quest
+- [ ] Code support
+- [ ] Full test
+
 # MAF: Meth Lab
+
+- [ ] Design walkthrough
+- [ ] Reqs
+- [ ] Write quest
+- [ ] Code support
+- [ ] Full test
 
 # MIL: Racetrack
 

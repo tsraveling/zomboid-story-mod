@@ -63,6 +63,11 @@ local function placeZombie(x, y, z, outfit, female, prone)
     return nil, true
 end
 
+-- a custom display name, as vanilla Base.Badge does with a random survivor name
+local function rename(item, name)
+    if name then pcall(function() item:setName(name) end) end
+end
+
 local function dress(zed, def)
     local ok, err = pcall(function()
         if def.skin then zed:getHumanVisual():setSkinTextureIndex(def.skin) end
@@ -73,6 +78,7 @@ local function dress(zed, def)
                 if w.tint then
                     item:getVisual():setTint(ImmutableColor.new(w.tint[1], w.tint[2], w.tint[3], 1))
                 end
+                rename(item, w.name)
                 zed:setWornItem(item:getBodyLocation(), item)
             end
         end
@@ -89,6 +95,7 @@ local function equip(zed, def)
         local ok, err = pcall(function()
             local item = inv:AddItem(g.item)
             if not item then error("unknown item " .. tostring(g.item)) end
+            rename(item, g.name)
             if g.condition then item:setCondition(g.condition) end
             if g.ammo and type(item.setCurrentAmmoCount) == "function" then
                 item:setCurrentAmmoCount(g.ammo)
@@ -96,6 +103,33 @@ local function equip(zed, def)
         end)
         if not ok then fail("equip " .. tostring(g.item), err) end
     end
+end
+
+-- a loose item lying on a square: offsets, rotation, extended placement.
+-- rotations are degrees (vanilla randomizeWorldZRotation rolls 0..360).
+function Sp.ground(def, sq)
+    local item
+    local ok, err = pcall(function()
+        item = sq:AddWorldInventoryItem(def.item, def.xoff or 0.5, def.yoff or 0.5, def.zoff or 0)
+        if not item then error("unknown item " .. tostring(def.item)) end
+        rename(item, def.name)
+        if def.condition then item:setCondition(def.condition) end
+        if def.xrot then item:setWorldXRotation(def.xrot) end
+        if def.yrot then item:setWorldYRotation(def.yrot) end
+        if def.zrot then item:setWorldZRotation(def.zrot) end
+        if def.scale then item:setWorldScale(def.scale) end
+        -- offsets outside the usual clamp need the flag, and it lives on the
+        -- world object rather than the item
+        if def.extended then
+            local wo = item:getWorldItem()
+            if wo then
+                wo:setExtendedPlacement(true)
+                wo:setOffset(def.xoff or 0, def.yoff or 0, def.zoff or 0)
+            end
+        end
+    end)
+    if not ok then fail("ground " .. tostring(def.item), err); return false end
+    return item ~= nil
 end
 
 -- onto the floor where the zombie actually ended up, not the blocked locker tile
@@ -106,6 +140,7 @@ local function drop(zed, def, sq)
         local ok, err = pcall(function()
             local item = at:AddWorldInventoryItem(d.item, 0.5, 0.5, 0)
             if not item then error("unknown item " .. tostring(d.item)) end
+            rename(item, d.name)
             if d.condition then item:setCondition(d.condition) end
             if d.ammo and type(item.setCurrentAmmoCount) == "function" then
                 item:setCurrentAmmoCount(d.ammo)
@@ -293,6 +328,8 @@ function Sp.corpse(def)
         return true
     end
     dress(zed, def)
+    equip(zed, def)
+    drop(zed, def, sq)
     if def.corpse then
         local flagged, ferr = pcall(function() zed:getModData().CDCCorpse = def.corpse end)
         -- an unflagged body offers the wrong actions; clear it and let a retry work

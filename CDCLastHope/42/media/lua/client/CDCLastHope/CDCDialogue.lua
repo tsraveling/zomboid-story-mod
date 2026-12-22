@@ -150,19 +150,29 @@ function ISCDCDialogue:floatPlayer(text, color)
     })
 end
 
+-- ISButton draws one line and widens itself past the window to fit, so wrap the
+-- label to the button and grow the button down instead
+local function fitLabel(text, width)
+    local tm = getTextManager()
+    local wrapped = tm:WrapText(UIFont.Small, text, width - 10)
+    return wrapped, math.max(BTN_H, tm:MeasureStringY(UIFont.Small, wrapped) + 8)
+end
+
 function ISCDCDialogue:buildButtons(defs)
     for _, b in ipairs(self.buttons) do self:removeChild(b) end
     self.buttons = {}
+    local w = self.width - PAD * 2
     local y = self:titleBarHeight() + LOG_H + PAD
     for _, d in ipairs(defs) do
-        local btn = ISButton:new(PAD, y, self.width - PAD * 2, BTN_H, d.label, self, function() if d.onClick then d.onClick() end end)
+        local label, h = fitLabel(d.label, w)
+        local btn = ISButton:new(PAD, y, w, h, label, self, function() if d.onClick then d.onClick() end end)
         btn:initialise()
         btn:instantiate()
         btn.enable = not d.disabled
         if d.disabled then btn.textColor = { r = 0.5, g = 0.5, b = 0.5, a = 1 } end
         self:addChild(btn)
         table.insert(self.buttons, btn)
-        y = y + BTN_H + 4
+        y = y + h + 4
     end
     self:setHeight(y + PAD + self:resizeWidgetHeight())
 end

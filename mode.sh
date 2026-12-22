@@ -34,9 +34,22 @@ status() {
     else
         echo "steam copy: not installed (subscribe to ${WORKSHOP_ID:-?} in Steam)"
     fi
+    # a present Steam copy shadows the symlink whether or not .deploy/workshop-hidden exists
+    if [[ -L "$LINK" && -d "$STEAM_COPY" ]]; then
+        echo "ERROR: Steam re-downloaded $STEAM_COPY; it shadows the symlink and the client loads it" >&2
+        echo "  the server loads the symlink, so Lua/script checksums will not match and you get kicked" >&2
+        echo "  run: $0 local   (hides it again), or unsubscribe from ${WORKSHOP_ID:-?} in Steam" >&2
+    fi
     if [[ -f "$LOG" ]]; then
         echo "last run ($(stat -f '%Sm' "$LOG")) loaded from:"
-        grep -o -E '/Users/[^ ]*CDCLastHope' "$LOG" | sort -u | sed 's/^/  /' || echo "  (no path in log)"
+        # paths contain spaces (Application Support), so do not stop at the first one
+        local found
+        found=$(grep -o -E '/Users/.*/CDCLastHope' "$LOG" | sed -E 's#(/CDCLastHope).*#\1#' | sort -u)
+        if [[ -n "$found" ]]; then
+            echo "$found" | sed 's/^/  /'
+        else
+            echo "  (no path in log)"
+        fi
     fi
     warn_old_stage
 }

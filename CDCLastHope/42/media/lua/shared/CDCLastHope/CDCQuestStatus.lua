@@ -5,7 +5,7 @@ require "CDCLastHope/CDCState"
 CDC.QuestStatus = {}
 local QS = CDC.QuestStatus
 
-QS.order = { "first", "tri", "junkie" }
+QS.order = { "first", "tri", "junkie", "march" }
 
 -- @region quests:names
 -- shown in "Quest started"; falls back to the key
@@ -13,12 +13,14 @@ QS.names = {
   first = "Zombie Meat",
   tri = "Triple Sample",
   junkie = "The Overdose Victim",
+  march = "The Military Scientist"
 }
 
 function QS.name(key)
   return QS.names[key] or tostring(key)
 end
 
+-- @region quests:statuses
 QS.lines = {
   first = {
     [0] = "Contact the CDC to accept the zombie meat job.",
@@ -40,7 +42,14 @@ QS.lines = {
     "Perform a microscopic analysis on the sample while on the radio with the CDC, and transmit the contents of the medical examiner's notes."
   },
   march = {
-    -- STUB: march ridge scientist quest
+    [1] =
+    "Go to March Ridge and investigate Dr. Ashley's house on the eastern corner of Bradley and Churchill.",
+    [2] =
+    "Call the CDC about Lt. Karo's note.",
+    [3] =
+    "Search Lt. Karo's apartment in the March Ridge Military Apartments on Folger St. It's the northwestern apartment on the top floor.",
+    [4] =
+    "Read Dr. Ashley's notebook to the CDC."
   }
 }
 
@@ -56,6 +65,10 @@ QS.completed = {
   junkie = {
     [100] =
     "Recovered the medical examiner's notes and some biosamples from a Velvet overdose victim, giving us valuable insight into the chemical origin of the Z strain.",
+  },
+  march = {
+    [100] =
+    "Recovered Dr. Ashley's research notes, revealing the location and existence of the Forest Station secret military research base, as well as an address for Dr. Emily Herrera -- possibly the person responsible for creating the Z strain to begin with."
   }
 }
 
