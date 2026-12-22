@@ -17,7 +17,7 @@ Sample the junkie corpse and retrieve ME records
 - [x] Zombie spawn with narrative text
 - [x] Junkie corpse spawn
 - [x] Seed notes item upon arrival at PD
-- [x] Fix PLACEHOLDERS
+- [x] Fix placeholders
 - [x] cdc.ska ingress for states 1 and 2
 - [x] Quest status values for 1 and 2
 - [x] Test and wrap

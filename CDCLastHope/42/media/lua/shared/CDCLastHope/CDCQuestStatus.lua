@@ -5,7 +5,7 @@ require "CDCLastHope/CDCState"
 CDC.QuestStatus = {}
 local QS = CDC.QuestStatus
 
-QS.order = { "first", "tri", "junkie" }
+QS.order = { "first", "tri", "junkie", "march" }
 
 -- @region quests:names
 -- shown in "Quest started"; falls back to the key
@@ -43,7 +43,7 @@ QS.lines = {
   },
   march = {
     [1] =
-    "Go to March Ridge and investigate Dr. Ashley's house on the eastern corner of Bradley and Churchhill.",
+    "Go to March Ridge and investigate Dr. Ashley's house on the eastern corner of Bradley and Churchill.",
     [2] =
     "Call the CDC about Lt. Karo's note.",
     [3] =
@@ -65,6 +65,10 @@ QS.completed = {
   junkie = {
     [100] =
     "Recovered the medical examiner's notes and some biosamples from a Velvet overdose victim, giving us valuable insight into the chemical origin of the Z strain.",
+  },
+  march = {
+    [100] =
+    "Recovered Dr. Ashley's research notes, revealing the location and existence of the Forest Station secret military research base, as well as an address for Dr. Emily Herrera -- possibly the person responsible for creating the Z strain to begin with."
   }
 }
 

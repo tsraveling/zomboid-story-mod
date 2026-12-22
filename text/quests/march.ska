@@ -24,7 +24,7 @@ cdc: "If you want some evidence that the world has ended, there it is. Jesus."
 
 cdc: "Anyway. Their own records are pretty hazy. But they've sent us the address of their chief scientist on what they're calling Project Acorn."
 
-cdc: "His name was Dr. Caleb Ashley. Immunologist, virologist, you name it."
+cdc: "His name was Dr. Caleb Ashley. Epidemiologist, virologist, you name it."
 
 cdc: "I actually attended a talk of his at a conference once ... you know. Before."
 
@@ -63,7 +63,15 @@ cdc: "Any questions?"
 
 cdc: "Did you find something?"
 
-> Dr. Ashley's body. And a note from a Lt. Karo. He took the notebook and was headed to someplace called "Forest Station."
+> Dr. Ashley's body. And a note from a Lt. Karo.
+
+cdc: "Shit. Well, not like we expected him to be *alive*. What does the note say?"
+
+> The doctor got bit -- Karo had to put him down.
+
+cdc: "Jesus. Welcome to the apocalypse,  I guess."
+
+> He took the notebook and was headed to someplace called "Forest Station."
 
 cdc: "Ok. Give me a minute, I'm going to get in touch with Cheyenne Mountain."
 
@@ -196,13 +204,15 @@ cdc: "For the record, {pc_first_name()}, I think that might be your next stop."
 
 You keep reading. In addition to researching the drug at Forest Station, Ashley also worked with local law enforcement to trace the source.
 
-A page before the abrupt end of the book, a clue. Ashley had found a name. Dr. Emilia Herrera. A disgraced academic who'd once worked at Louisville State University before apparently suffering a mental break and just ... vanishing.
+A page before the abrupt end of the book, a clue. Ashley had found a name. Dr. Emily Herrera. A disgraced academic who'd once worked at Louisville State University before apparently suffering a mental break and just ... vanishing.
 
 Ashley had found an address for her, in the last place he'd expected: a trailer park on the outskirts of Muldraugh.
 
 The notebook ends in spatters of blood. A page is missing; the note left in Ashley's home by Lt. Karo.
 
 ~ set_quest("march", 100)
+~ reward_xp("Aiming", 200.0)
+~ reward_xp("Reloading", 150.0)
 
 Daniel is silent for a long time, absorbing everything.
 
